@@ -1,2 +1,2 @@
 [otel]
-localhost ansible_connection=local
+localhost ansible_connection=local ansible_become_password=yourpassword
