@@ -5,10 +5,15 @@
 
   tasks:
 
-   - name: Download OpenTelemetry Collector
-  get_url:
-    url: https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.129.1/otelcol-contrib_0.129.1_linux_amd64.deb
-    dest: /tmp/otelcol.deb 
+   vars:
+  otel_version: "0.129.1"
+
+tasks:
+
+  - name: Download Collector
+    get_url:
+      url: "https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v{{ otel_version }}/otelcol-contrib_{{ otel_version }}_linux_amd64.deb"
+      dest: /tmp/otelcol.deb
     
     - name: Restart OpenTelemetry Collector
 
