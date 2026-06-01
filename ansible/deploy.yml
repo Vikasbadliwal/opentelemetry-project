@@ -5,9 +5,10 @@
 
   tasks:
 
-    - name: Install Collector
-  apt:
-    deb: /tmp/otelcol.deb
+   - name: Download OpenTelemetry Collector
+  get_url:
+    url: https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.129.1/otelcol-contrib_0.129.1_linux_amd64.deb
+    dest: /tmp/otelcol.deb 
     
     - name: Restart OpenTelemetry Collector
 
